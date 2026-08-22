@@ -26,9 +26,19 @@ set(PICO_BOARD pico_w CACHE STRING "Board type")
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
-set(FREERTOS_KERNEL_PATH "C:/Users/dougl/OneDrive/Documentos/FreeRTOSv202406.04-LTS/FreeRTOS-LTS/FreeRTOS/FreeRTOS-Kernel")
+# Caminho do kernel do FreeRTOS: vem da variavel de ambiente
+# FREERTOS_KERNEL_PATH, ou pode ser passado com -DFREERTOS_KERNEL_PATH=...
+if(NOT FREERTOS_KERNEL_PATH)
+    if(DEFINED ENV{FREERTOS_KERNEL_PATH})
+        set(FREERTOS_KERNEL_PATH $ENV{FREERTOS_KERNEL_PATH})
+    else()
+        message(FATAL_ERROR
+            "FREERTOS_KERNEL_PATH nao definido. Aponte para a pasta FreeRTOS-Kernel, "
+            "via variavel de ambiente ou -DFREERTOS_KERNEL_PATH=/caminho/para/FreeRTOS-Kernel")
+    endif()
+endif()
 
-include("C:/Users/dougl/OneDrive/Documentos/FreeRTOSv202406.04-LTS/FreeRTOS-LTS/FreeRTOS/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake")
+include("${FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake")
 
 project(solartrack C CXX ASM)
 
