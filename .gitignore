@@ -1,2 +1,8 @@
 build
 !.vscode/*
+
+# Credenciais e artefatos de build
+secrets.h
+*.uf2
+*.elf
+*.bin

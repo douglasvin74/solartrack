@@ -13,10 +13,7 @@
 // Inclua suas bibliotecas locais (certifique-se que os arquivos .h e .c estão no projeto)
 #include "bh1750.h"
 #include "ssd1306.h"
-
-// ================= CONFIGURAÇÕES WI-FI =================
-#define WIFI_SSID "Vinicius"
-#define WIFI_PASSWORD "92259281"
+#include "secrets.h"   // WIFI_SSID e WIFI_PASSWORD (nao versionado)
 
 // ================= PINOS E HARDWARE =================
 #define SERVO_X_PIN        2
